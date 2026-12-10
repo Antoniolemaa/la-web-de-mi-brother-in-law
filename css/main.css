@@ -1,0 +1,1934 @@
+/* =========================================================
+   Persianas y mamparas Paco — estilos
+   Idea: la web es una habitación con la persiana bajada.
+   La luz del sol (ámbar) es el color que lo guía todo.
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root {
+    /* Oscuros: la habitación a la sombra */
+    --noche: #0f1720;
+    --noche-2: #15202b;
+    --noche-3: #1c2936;
+    --linea: #2b3a49;
+
+    /* Texto sobre fondo oscuro */
+    --texto: #f5efe4;
+    --texto-suave: #b8b1a5;
+
+    /* Sol: el color principal */
+    --sol: #ffb547;
+    --sol-fuerte: #ff9a1f;
+    --sol-tinta: #2a1700;
+
+    /* Paneles claros */
+    --crema: #f7f1e6;
+    --tinta: #1a2430;
+    --tinta-suave: #56606b;
+    --linea-clara: #ddd2bf;
+
+    /* WhatsApp */
+    --wa: #25d366;
+    --wa-fuerte: #1fbe5b;
+    --wa-tinta: #062814;
+
+    --error-claro: #b3261e;
+
+    /* Letras */
+    --fuente-titulos: "Bricolage Grotesque", "Arial Black", sans-serif;
+    --fuente-texto: "Hanken Grotesk", "Segoe UI", sans-serif;
+
+    /* Medidas */
+    --radio: 14px;
+    --radio-grande: 24px;
+    --ancho: 1160px;
+    --cabecera-alto: 72px;
+}
+
+/* ---------- Base ---------- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--cabecera-alto) + 1rem);
+}
+
+body {
+    background: var(--noche);
+    color: var(--texto);
+    font-family: var(--fuente-texto);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+::selection {
+    background: var(--sol);
+    color: var(--sol-tinta);
+}
+
+:focus-visible {
+    outline: 3px solid var(--sol);
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fuente-titulos);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.contenedor {
+    width: min(var(--ancho), 100% - 2rem);
+    margin-inline: auto;
+}
+
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.saltar {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    background: var(--sol);
+    color: var(--sol-tinta);
+    font-weight: 700;
+}
+
+.saltar:focus {
+    top: 1rem;
+}
+
+/* ---------- Textos de sección ---------- */
+.etiqueta {
+    color: var(--sol);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.seccion-titulo {
+    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+    font-weight: 800;
+}
+
+.seccion-intro {
+    max-width: 52ch;
+    margin-top: 1rem;
+    color: var(--texto-suave);
+    font-size: 1.15rem;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.4rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.boton:hover {
+    transform: translateY(-2px);
+}
+
+.boton:active {
+    transform: translateY(0);
+}
+
+.boton svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.boton-grande {
+    padding: 1rem 1.6rem;
+    font-size: 1.0625rem;
+}
+
+.boton-peque {
+    padding: 0.55rem 1.05rem;
+    font-size: 0.95rem;
+}
+
+.boton-ancho {
+    width: 100%;
+}
+
+.boton-sol {
+    background: var(--sol);
+    color: var(--sol-tinta);
+}
+
+.boton-sol:hover {
+    background: var(--sol-fuerte);
+    box-shadow: 0 10px 24px -10px var(--sol);
+}
+
+.boton-wa {
+    background: var(--wa);
+    color: var(--wa-tinta);
+}
+
+.boton-wa:hover {
+    background: var(--wa-fuerte);
+    box-shadow: 0 10px 24px -10px var(--wa);
+}
+
+.boton-borde {
+    border-color: currentColor;
+    background: transparent;
+    color: var(--texto);
+}
+
+.boton-borde:hover {
+    background: rgb(255 255 255 / 0.08);
+}
+
+.boton-oscuro {
+    background: var(--noche);
+    color: var(--texto);
+}
+
+.boton-oscuro:hover {
+    background: #000;
+    box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
+}
+
+.boton-tinta {
+    background: var(--tinta);
+    color: var(--crema);
+}
+
+.boton-tinta:hover {
+    background: #000;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    height: var(--cabecera-alto);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.cabecera.con-fondo {
+    background: rgb(15 23 32 / 0.95);
+    box-shadow: 0 1px 0 var(--linea), 0 10px 30px -20px rgb(0 0 0 / 0.8);
+}
+
+.cabecera-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.logo-icono {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.logo-fondo {
+    fill: var(--noche-3);
+    stroke: var(--linea);
+    stroke-width: 1.5;
+}
+
+.logo-sol {
+    fill: var(--sol);
+}
+
+.logo-lamas {
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+
+.logo-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo-nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.logo-lema {
+    margin-top: 0.2rem;
+    color: var(--texto-suave);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.menu ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.menu ul a {
+    position: relative;
+    color: var(--texto);
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu ul a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    left: 0;
+    height: 2px;
+    background: var(--sol);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s;
+}
+
+.menu ul a:hover::after {
+    transform: scaleX(1);
+}
+
+.menu-boton {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.95rem;
+    border: 2px solid var(--linea);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texto);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.menu-boton-rayas {
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+}
+
+/* ---------- Portada ---------- */
+.portada {
+    --abierta: 0.45;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 6rem);
+    background-color: color-mix(in srgb, var(--noche), #4a3214 calc(var(--abierta) * 30%));
+    background-image: radial-gradient(55% 65% at 78% 40%, rgb(255 181 71 / calc(var(--abierta) * 0.3)), transparent 70%);
+}
+
+/* Con JavaScript la persiana empieza bajada y sube sola */
+.js .portada {
+    --abierta: 0;
+}
+
+/* Rayas de luz, como cuando el sol entra entre las lamas */
+.haz-luz {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--abierta);
+    background: repeating-linear-gradient(162deg, rgb(255 198 115 / 0.13) 0 30px, transparent 30px 50px);
+    -webkit-mask-image: radial-gradient(75% 85% at 70% 42%, #000 10%, transparent 78%);
+    mask-image: radial-gradient(75% 85% at 70% 42%, #000 10%, transparent 78%);
+}
+
+.portada-fila {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+.portada-titulo {
+    margin-top: 1.1rem;
+    font-size: clamp(2.9rem, 7vw, 5.7rem);
+    font-weight: 800;
+    line-height: 0.93;
+    letter-spacing: -0.035em;
+}
+
+.resalte {
+    color: var(--sol);
+    text-shadow: 0 0 calc(var(--abierta) * 42px) rgb(255 181 71 / calc(var(--abierta) * 0.85));
+}
+
+.portada-sub {
+    max-width: 46ch;
+    margin-top: 1.5rem;
+    color: var(--texto-suave);
+    font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+}
+
+.portada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+}
+
+/* Entrada de la portada al cargar */
+.js .portada-texto > *,
+.js .ventana-zona {
+    animation: entrar 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.js .portada-texto > :nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.js .portada-texto > :nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.js .portada-texto > :nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.js .ventana-zona {
+    animation-delay: 0.25s;
+}
+
+/* ---------- La ventana con la persiana ---------- */
+.ventana-zona {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.ventana {
+    --cajon: 26px;
+    position: relative;
+    overflow: hidden;
+    width: min(100%, 420px);
+    aspect-ratio: 4 / 5;
+    border: 14px solid #ebe5da;
+    border-radius: 12px;
+    background: #0b1118;
+    box-shadow:
+        0 40px 80px -30px rgb(0 0 0 / 0.85),
+        0 0 calc(var(--abierta) * 140px) calc(var(--abierta) * 10px) rgb(255 181 71 / calc(var(--abierta) * 0.35));
+    cursor: ns-resize;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.ventana.arrastrando {
+    cursor: grabbing;
+}
+
+.exterior {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#78c1e6 0%, #b8e0f1 48%, #ffe1ad 100%);
+}
+
+.sol {
+    position: absolute;
+    top: 12%;
+    right: 14%;
+    width: 26%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8dc 0 30%, #ffd36b 55%, #ffb547 100%);
+    box-shadow: 0 0 70px 24px rgb(255 211 107 / 0.55);
+}
+
+.nube {
+    position: absolute;
+    left: -40%;
+    width: 34%;
+    height: 9%;
+    border-radius: 999px;
+    background: #fff;
+    opacity: 0.92;
+    animation: nube 46s linear infinite;
+}
+
+.nube::before {
+    content: "";
+    position: absolute;
+    bottom: 30%;
+    left: 16%;
+    width: 46%;
+    height: 150%;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.nube-1 {
+    top: 18%;
+}
+
+.nube-2 {
+    top: 34%;
+    width: 24%;
+    opacity: 0.8;
+    animation-duration: 60s;
+    animation-delay: -30s;
+}
+
+.tejados {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+}
+
+.persiana {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    height: calc(var(--cajon) + (1 - var(--abierta)) * (100% - var(--cajon)));
+    background-color: #e8e1d3;
+    background-image:
+        linear-gradient(rgb(0 0 0 / 0.16), transparent 30%),
+        repeating-linear-gradient(to top, #efe9de 0 15px, #d3cab9 15px 17px, #b2a892 17px 18px);
+    background-position: bottom;
+    box-shadow: 0 12px 20px -8px rgb(0 0 0 / 0.6);
+}
+
+/* La última lama, un poco más oscura */
+.persiana::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 12px;
+    background: linear-gradient(#c5bba8, #9a907c);
+}
+
+.tirador {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    z-index: 1;
+    width: 56px;
+    height: 16px;
+    translate: -50% 0;
+    border-radius: 4px 4px 10px 10px;
+    background: var(--sol);
+    box-shadow: 0 4px 10px rgb(0 0 0 / 0.45);
+    cursor: grab;
+    touch-action: none;
+}
+
+.cajon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 3;
+    height: var(--cajon);
+    background: linear-gradient(#f4efe6, #d8cfbf);
+    box-shadow: 0 3px 6px rgb(0 0 0 / 0.3);
+}
+
+.pista {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    z-index: 4;
+    padding: 0.45rem 0.9rem;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: rgb(15 23 32 / 0.88);
+    color: var(--texto);
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.4s;
+    animation: latido 2s ease-in-out infinite;
+}
+
+.pista.oculta {
+    opacity: 0;
+}
+
+.ventana-control {
+    width: min(100%, 420px);
+}
+
+.ventana-control-fila {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.ventana-control output {
+    color: var(--sol);
+    font-variant-numeric: tabular-nums;
+}
+
+.ventana-control input[type="range"] {
+    width: 100%;
+    accent-color: var(--sol);
+    cursor: pointer;
+}
+
+/* ---------- Faldón de toldo (separador) ---------- */
+.faldon {
+    height: 44px;
+    background: repeating-linear-gradient(90deg, var(--sol) 0 40px, var(--crema) 40px 80px);
+    -webkit-mask:
+        linear-gradient(#000 0 0) top / 100% 24px no-repeat,
+        radial-gradient(20px at 20px 24px, #000 98%, transparent) 0 0 / 40px 100% repeat-x;
+    mask:
+        linear-gradient(#000 0 0) top / 100% 24px no-repeat,
+        radial-gradient(20px at 20px 24px, #000 98%, transparent) 0 0 / 40px 100% repeat-x;
+}
+
+/* ---------- Servicios ---------- */
+.servicios {
+    padding: clamp(4rem, 9vw, 7.5rem) 0;
+}
+
+.seccion-cabecera {
+    max-width: 720px;
+    margin-bottom: 2.5rem;
+}
+
+.pestanas {
+    display: flex;
+    gap: 0.35rem;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 1.75rem;
+    padding: 0.35rem;
+    overflow-x: auto;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: var(--noche-2);
+}
+
+.pestana {
+    flex-shrink: 0;
+    padding: 0.7rem 1.35rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texto-suave);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.pestana:hover {
+    color: var(--texto);
+}
+
+.pestana[aria-selected="true"] {
+    background: var(--sol);
+    color: var(--sol-tinta);
+}
+
+.panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-grande);
+    background: var(--noche-2);
+}
+
+.panel + .panel {
+    margin-top: 1.5rem;
+}
+
+/* Brillo que sigue al ratón */
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(460px circle at var(--x, 50%) var(--y, 50%), rgb(255 181 71 / 0.11), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s;
+}
+
+.panel:hover::before {
+    opacity: 1;
+}
+
+.panel > * {
+    position: relative;
+}
+
+.panel.entrando {
+    animation: aparecer 0.45s ease;
+}
+
+.panel-texto h3 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+}
+
+.panel-texto > p {
+    max-width: 46ch;
+    margin-top: 0.9rem;
+    color: var(--texto-suave);
+    font-size: 1.1rem;
+}
+
+.lista-check {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1.4rem;
+    list-style: none;
+}
+
+.lista-check li {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.lista-check li::before {
+    content: "✓";
+    position: absolute;
+    top: 0.15em;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: rgb(255 181 71 / 0.16);
+    color: var(--sol);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.enlace-flecha {
+    display: inline-block;
+    margin-top: 1.6rem;
+    border-bottom: 2px solid transparent;
+    color: var(--sol);
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.enlace-flecha:hover {
+    border-color: currentColor;
+}
+
+/* ---------- Demos de los servicios ---------- */
+.demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.demo-nota {
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.demo-nota strong {
+    color: var(--sol);
+    font-variant-numeric: tabular-nums;
+}
+
+.mini-ventana {
+    position: relative;
+    overflow: hidden;
+    width: min(100%, 290px);
+    aspect-ratio: 1;
+    border: 10px solid #ebe5da;
+    border-radius: 10px;
+    background: linear-gradient(#78c1e6, #c4e6f3 55%, #ffe1ad);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.mini-sol {
+    position: absolute;
+    top: 16%;
+    right: 18%;
+    width: 24%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffd36b;
+    box-shadow: 0 0 40px 12px rgb(255 211 107 / 0.55);
+}
+
+/* Persiana con motor */
+.mini-persiana {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 88%;
+    background-color: #e8e1d3;
+    background-image: repeating-linear-gradient(to top, #efe9de 0 12px, #d3cab9 12px 14px, #b2a892 14px 15px);
+    background-position: bottom;
+    box-shadow: 0 10px 16px -6px rgb(0 0 0 / 0.55);
+    transition: height 2.6s linear;
+}
+
+.demo-persiana.subida .mini-persiana {
+    height: 10%;
+}
+
+.mando {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--linea);
+    border-radius: 18px;
+    background: var(--noche-3);
+}
+
+.mando-led {
+    width: 9px;
+    height: 9px;
+    margin: 0 0.35rem;
+    border-radius: 50%;
+    background: #3a4756;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.demo-persiana.moviendo .mando-led {
+    background: var(--wa);
+    box-shadow: 0 0 10px var(--wa);
+}
+
+.mando-boton {
+    width: 54px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--noche);
+    color: var(--texto);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.mando-boton:hover {
+    background: var(--sol);
+    color: var(--sol-tinta);
+}
+
+.mando-boton:active {
+    transform: scale(0.94);
+}
+
+/* Toldo en una terraza (vista de lado) */
+.terraza {
+    position: relative;
+    overflow: hidden;
+    width: min(100%, 300px);
+    aspect-ratio: 1;
+    border-radius: 18px;
+    background: linear-gradient(#8fd0f0, #d4eef8 50%, #ffe7bf 82%);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.terraza-sol {
+    position: absolute;
+    top: 9%;
+    right: 11%;
+    width: 17%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffd36b;
+    box-shadow: 0 0 40px 12px rgb(255 211 107 / 0.6);
+}
+
+.terraza-pared {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 20%;
+    background: #efe5d4;
+    box-shadow: inset -8px 0 0 #dccfb9;
+}
+
+.terraza-suelo {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 18%;
+    background: repeating-linear-gradient(90deg, #c98b5f 0 28px, #b4774c 28px 30px);
+}
+
+/* El sol que da en el suelo: se apaga cuando el toldo hace sombra */
+.terraza-suelo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(255 216 140 / 0.5);
+    transition: opacity 1.4s;
+}
+
+.demo-toldo.activo .terraza-suelo::after {
+    opacity: 0.08;
+}
+
+.terraza-sombra {
+    position: absolute;
+    bottom: 16%;
+    left: 20%;
+    width: 0;
+    height: 6%;
+    border-radius: 50%;
+    background: rgb(15 23 32 / 0.5);
+    filter: blur(5px);
+    transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.demo-toldo.activo .terraza-sombra {
+    width: 66%;
+}
+
+.terraza-mesa {
+    position: absolute;
+    bottom: 18%;
+    left: 50%;
+    width: 24%;
+    height: 17%;
+}
+
+.terraza-mesa::before,
+.terraza-mesa::after {
+    content: "";
+    position: absolute;
+    background: #5d4030;
+}
+
+.terraza-mesa::before {
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 12%;
+    border-radius: 3px;
+}
+
+.terraza-mesa::after {
+    top: 12%;
+    bottom: 0;
+    left: 45%;
+    width: 10%;
+}
+
+.toldo-cofre {
+    position: absolute;
+    top: 22%;
+    left: 18%;
+    z-index: 2;
+    width: 7%;
+    height: 7%;
+    border-radius: 4px;
+    background: #d8cfc0;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.3);
+}
+
+.toldo-lona {
+    position: absolute;
+    top: 25%;
+    left: 20%;
+    z-index: 1;
+    width: 5%;
+    height: 12px;
+    border-radius: 0 3px 3px 0;
+    background: repeating-linear-gradient(90deg, var(--sol) 0 14px, #fbf6ee 14px 28px);
+    box-shadow: 0 8px 10px -6px rgb(0 0 0 / 0.5);
+    transform: rotate(14deg);
+    transform-origin: left center;
+    transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* El faldón que cuelga al final de la lona */
+.toldo-lona::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 0;
+    width: 14px;
+    height: 22px;
+    border-radius: 0 0 5px 5px;
+    background: var(--sol);
+    transform: rotate(-14deg);
+    transform-origin: top right;
+}
+
+.demo-toldo.activo .toldo-lona {
+    width: 68%;
+}
+
+/* Mosquitera */
+.malla {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-bottom: 7px solid #8d949c;
+    background-color: rgb(30 40 52 / 0.14);
+    background-image:
+        linear-gradient(rgb(35 45 58 / 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(35 45 58 / 0.4) 1px, transparent 1px);
+    background-size: 6px 6px;
+    transform: translateY(-101%);
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.demo-mosquitera.activo .malla {
+    transform: translateY(0);
+}
+
+.bicho {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 10px;
+    height: 6px;
+    border-radius: 50%;
+    background: #1b1b1b;
+    animation: volar 3.4s ease-in infinite;
+}
+
+/* Las alas */
+.bicho::before,
+.bicho::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    width: 7px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.75);
+    transform-origin: bottom center;
+    animation: aletear 0.09s linear infinite alternate;
+}
+
+.bicho::before {
+    left: -3px;
+}
+
+.bicho::after {
+    right: -3px;
+}
+
+.bicho-1 {
+    --dx: -55px;
+    --dy: 35px;
+}
+
+.bicho-2 {
+    --dx: 60px;
+    --dy: 25px;
+    animation-delay: -1.2s;
+}
+
+.bicho-3 {
+    --dx: 8px;
+    --dy: 62px;
+    animation-delay: -2.3s;
+}
+
+/* Con la mosquitera puesta, los mosquitos chocan y se vuelven */
+.demo-mosquitera.activo .bicho {
+    animation-name: chocar;
+    animation-timing-function: ease-in-out;
+}
+
+/* ---------- Averías (panel claro) ---------- */
+.averias {
+    padding: clamp(4rem, 9vw, 7.5rem) 0;
+    background: var(--crema);
+    color: var(--tinta);
+}
+
+.averias .seccion-intro {
+    color: var(--tinta-suave);
+}
+
+.averias :focus-visible,
+.contacto :focus-visible,
+.recomienda :focus-visible {
+    outline-color: var(--tinta);
+}
+
+.averias-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+}
+
+.averias-intro {
+    grid-column: 1 / -1;
+    max-width: 720px;
+}
+
+.averias-opciones {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.7rem;
+    border: 0;
+}
+
+.chip-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chip {
+    padding: 0.8rem 1.15rem;
+    border: 2px solid var(--linea-clara);
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.chip:hover {
+    border-color: var(--tinta);
+    transform: translateY(-2px);
+}
+
+.chip-input:checked + .chip {
+    border-color: var(--tinta);
+    background: var(--tinta);
+    color: var(--crema);
+}
+
+.chip-input:focus-visible + .chip {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+}
+
+.averia-resultado {
+    min-height: 280px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 2px solid var(--linea-clara);
+    border-radius: var(--radio-grande);
+    background: #fff;
+    box-shadow: 0 30px 60px -40px rgb(26 36 48 / 0.5);
+}
+
+.averia-resultado.cambio {
+    animation: aparecer 0.4s ease;
+}
+
+.averia-vacio {
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+    color: var(--tinta-suave);
+    text-align: center;
+}
+
+.averia-resultado h3 {
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    font-weight: 800;
+}
+
+.averia-resultado p {
+    margin-top: 0.9rem;
+    color: var(--tinta-suave);
+}
+
+.averia-resultado strong {
+    color: var(--tinta);
+}
+
+.averia-resultado .boton {
+    margin-top: 1.6rem;
+}
+
+/* ---------- Cómo trabajamos ---------- */
+.proceso {
+    padding: clamp(4rem, 9vw, 7.5rem) 0;
+}
+
+.pasos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    list-style: none;
+}
+
+/* Línea discontinua que une los pasos */
+.pasos::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    left: 28px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--linea) 0 10px, transparent 10px 18px);
+}
+
+.paso-num {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--linea);
+    border-radius: 50%;
+    background: var(--noche-3);
+    color: var(--texto-suave);
+    font-family: var(--fuente-titulos);
+    font-size: 1.4rem;
+    font-weight: 800;
+    transition: background-color 0.5s, border-color 0.5s, color 0.5s, box-shadow 0.5s;
+}
+
+/* Cuando el paso aparece en pantalla, su número se enciende como un sol */
+.paso.visible .paso-num,
+html:not(.js) .paso-num {
+    border-color: var(--sol);
+    background: var(--sol);
+    color: var(--sol-tinta);
+    box-shadow: 0 0 0 8px rgb(255 181 71 / 0.14), 0 0 40px rgb(255 181 71 / 0.35);
+}
+
+.paso:nth-child(2),
+.paso:nth-child(2) .paso-num {
+    transition-delay: 0.15s;
+}
+
+.paso:nth-child(3),
+.paso:nth-child(3) .paso-num {
+    transition-delay: 0.3s;
+}
+
+.paso:nth-child(4),
+.paso:nth-child(4) .paso-num {
+    transition-delay: 0.45s;
+}
+
+.paso h3 {
+    margin-top: 1.25rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.paso p {
+    margin-top: 0.5rem;
+    color: var(--texto-suave);
+}
+
+/* ---------- Recomendaciones (franja de sol) ---------- */
+.recomienda {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background: var(--sol);
+    color: var(--sol-tinta);
+}
+
+.recomienda::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(170deg, rgb(255 255 255 / 0.16) 0 26px, transparent 26px 46px);
+}
+
+.recomienda-fila {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5fr 0.5fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.recomienda .seccion-titulo {
+    max-width: 18ch;
+}
+
+.recomienda p {
+    max-width: 56ch;
+    margin-top: 1rem;
+    font-size: 1.15rem;
+}
+
+.recomienda-acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.recomienda .recomienda-estado {
+    min-height: 1.6em;
+    margin-top: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* ---------- Preguntas frecuentes ---------- */
+.preguntas {
+    padding: clamp(4rem, 9vw, 7.5rem) 0;
+}
+
+.preguntas-fila {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+}
+
+.preguntas-lista {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.pregunta {
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--noche-2);
+    transition: border-color 0.25s;
+}
+
+.pregunta:hover,
+.pregunta[open] {
+    border-color: rgb(255 181 71 / 0.55);
+}
+
+.pregunta summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+    font-size: 1.08rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.pregunta summary::-webkit-details-marker {
+    display: none;
+}
+
+.pregunta summary::after {
+    content: "+";
+    flex-shrink: 0;
+    color: var(--sol);
+    font-size: 1.6rem;
+    line-height: 1;
+    transition: transform 0.3s;
+}
+
+.pregunta[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.pregunta p {
+    padding: 0 1.35rem 1.3rem;
+    color: var(--texto-suave);
+}
+
+.pregunta[open] p {
+    animation: aparecer 0.35s ease;
+}
+
+/* ---------- Contacto (panel claro) ---------- */
+.contacto {
+    padding: clamp(4rem, 9vw, 7.5rem) 0;
+    background: var(--crema);
+    color: var(--tinta);
+}
+
+.contacto-fila {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+}
+
+.contacto-intro p {
+    max-width: 40ch;
+    margin-top: 1rem;
+    color: var(--tinta-suave);
+    font-size: 1.15rem;
+}
+
+.contacto-directo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.formulario,
+.formulario-ok {
+    display: grid;
+    gap: 1.35rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 2px solid var(--linea-clara);
+    border-radius: var(--radio-grande);
+    background: #fff;
+    box-shadow: 0 30px 60px -40px rgb(26 36 48 / 0.5);
+}
+
+.formulario-titulo {
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+
+.campo {
+    display: grid;
+    gap: 0.45rem;
+    min-width: 0;
+    border: 0;
+}
+
+.campo > label,
+.campo legend {
+    font-weight: 700;
+}
+
+.campo legend {
+    margin-bottom: 0.55rem;
+}
+
+.opcional {
+    color: var(--tinta-suave);
+    font-weight: 500;
+}
+
+.campo input[type="text"],
+.campo textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--linea-clara);
+    border-radius: 12px;
+    background: var(--crema);
+    color: var(--tinta);
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.campo input[type="text"]:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--tinta);
+    background: #fff;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #858a90;
+}
+
+.campo textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.opciones {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.opciones input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opciones label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    border: 2px solid var(--linea-clara);
+    border-radius: 12px;
+    background: var(--crema);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.opciones label:hover {
+    border-color: var(--tinta);
+}
+
+.opciones svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.opciones input:checked + label {
+    border-color: var(--tinta);
+    background: var(--tinta);
+    color: var(--crema);
+}
+
+.opciones input:focus-visible + label {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+}
+
+.campo-error {
+    color: var(--error-claro);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.campo-error:empty {
+    display: none;
+}
+
+.campo.con-error input[type="text"],
+.campo.con-error .opciones label {
+    border-color: var(--error-claro);
+}
+
+.formulario-nota {
+    color: var(--tinta-suave);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.formulario-ok {
+    justify-items: center;
+    text-align: center;
+}
+
+.formulario-ok:focus {
+    outline: none;
+}
+
+.formulario-ok h3 {
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+.formulario-ok p {
+    max-width: 38ch;
+    color: var(--tinta-suave);
+}
+
+.formulario-ok .boton-borde {
+    color: var(--tinta);
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    padding: 3.5rem 0 6.5rem;
+    border-top: 1px solid var(--linea);
+}
+
+.pie-fila {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+}
+
+.pie-texto {
+    max-width: 36ch;
+    margin-top: 1rem;
+    color: var(--texto-suave);
+}
+
+.pie ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    list-style: none;
+}
+
+.pie nav a {
+    color: var(--texto-suave);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pie nav a:hover {
+    color: var(--sol);
+}
+
+.pie-legal {
+    grid-column: 1 / -1;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--linea);
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+.wa-flotante {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--wa);
+    color: var(--wa-tinta);
+    box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.7);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s, visibility 0.4s;
+}
+
+.wa-flotante svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Onda que sale del botón para llamar la atención */
+.wa-flotante::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--wa);
+    border-radius: 50%;
+    animation: pulso 2.6s ease-out infinite;
+}
+
+.wa-flotante:hover {
+    transform: scale(1.08);
+}
+
+.js .wa-flotante:not(.visible) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(150%);
+}
+
+/* ---------- Aparecer al bajar por la página ---------- */
+.js .aparecer {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.js .aparecer.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes nube {
+    to {
+        transform: translateX(460%);
+    }
+}
+
+@keyframes latido {
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes pulso {
+    from {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(1.7);
+    }
+}
+
+@keyframes aletear {
+    to {
+        transform: scaleY(0.35);
+    }
+}
+
+/* El mosquito viene de fuera y entra en casa (se hace grande) */
+@keyframes volar {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * -0.4), calc(var(--dy) * -0.6)) scale(0.5);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * 2.4), calc(var(--dy) * 2.4)) scale(2.4);
+    }
+}
+
+/* El mosquito llega a la malla, choca y se vuelve */
+@keyframes chocar {
+    0%,
+    100% {
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * -0.4), calc(var(--dy) * -0.6)) scale(0.5);
+    }
+
+    45% {
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.7), calc(var(--dy) * 0.7)) scale(1.15);
+    }
+
+    55% {
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.45)) scale(1);
+    }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 980px) {
+    .portada-fila,
+    .panel,
+    .averias-fila,
+    .preguntas-fila,
+    .contacto-fila,
+    .recomienda-fila {
+        grid-template-columns: 1fr;
+    }
+
+    .ventana-zona {
+        margin-top: 1rem;
+    }
+
+    .pasos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pasos::before {
+        display: none;
+    }
+}
+
+/* ---------- Menú del móvil ---------- */
+@media (max-width: 900px) {
+    .js .menu-boton {
+        display: inline-flex;
+    }
+
+    .js .menu {
+        position: fixed;
+        top: var(--cabecera-alto);
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 1rem 1rem 1.5rem;
+        border-bottom: 1px solid var(--linea);
+        background: var(--noche-2);
+        box-shadow: 0 30px 40px -20px rgb(0 0 0 / 0.6);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
+    }
+
+    .js .menu.abierto {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .js .menu ul {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .js .menu ul a {
+        display: block;
+        padding: 0.8rem 0.25rem;
+        font-size: 1.15rem;
+    }
+
+    .js .menu ul a::after {
+        display: none;
+    }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+    body {
+        font-size: 1rem;
+    }
+
+    .pasos {
+        grid-template-columns: 1fr;
+    }
+
+    .portada-acciones .boton {
+        width: 100%;
+    }
+
+    .pestanas {
+        width: 100%;
+    }
+
+    .pestana {
+        flex: 1;
+        padding: 0.65rem 0.75rem;
+    }
+
+    .ventana {
+        width: min(100%, 340px);
+    }
+
+    .pie-fila {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Para quien prefiere menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+
+    .js .aparecer {
+        opacity: 1;
+        transform: none;
+    }
+
+    .nube,
+    .bicho,
+    .bicho::before,
+    .bicho::after {
+        animation: none !important;
+    }
+
+    .nube-1 {
+        left: 8%;
+    }
+
+    .nube-2 {
+        left: 50%;
+    }
+
+    .bicho {
+        transform: translate(-50%, -50%) translate(var(--dx), var(--dy));
+    }
+}

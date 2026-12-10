@@ -2,34 +2,461 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Persianas y mamparas Paco</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persianas y mamparas Paco · Persianas, toldos y mosquiteras</title>
+    <meta name="description" content="Instalamos y reparamos persianas, toldos y mosquiteras. Pide presupuesto sin compromiso por WhatsApp o por teléfono.">
+    <meta name="theme-color" content="#0f1720">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20x='2'%20y='2'%20width='36'%20height='36'%20rx='9'%20fill='%230f1720'/%3E%3Ccircle%20cx='27'%20cy='26'%20r='6'%20fill='%23ffb547'/%3E%3Cpath%20d='M9%2011h22M9%2016h22M9%2021h12'%20stroke='%23f5efe4'%20stroke-width='2.6'%20stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap">
+
+    <!-- Estilos: primero el reset y después los de la web -->
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/main.css">
+
+    <!-- Avisa al CSS de que hay JavaScript (para las animaciones) -->
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="./js/main.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Persianas y mamparas Paco</h1>
-        <p>Instalación y reparación de persianas, toldos y mosquiteras.</p>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <!-- ========== CABECERA ========== -->
+    <header class="cabecera" id="cabecera">
+        <div class="contenedor cabecera-fila">
+            <a class="logo" href="#inicio">
+                <svg class="logo-icono" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                    <rect class="logo-fondo" x="2" y="2" width="36" height="36" rx="9"/>
+                    <circle class="logo-sol" cx="27" cy="26" r="6"/>
+                    <path class="logo-lamas" d="M9 11h22M9 16h22M9 21h12"/>
+                </svg>
+                <span class="logo-texto">
+                    <span class="logo-nombre">Paco</span>
+                    <span class="logo-lema">Persianas y mamparas</span>
+                </span>
+            </a>
+
+            <button class="menu-boton" id="menuBoton" type="button" aria-expanded="false" aria-controls="menu">
+                <span class="menu-boton-rayas" aria-hidden="true"></span>
+                Menú
+            </button>
+
+            <nav class="menu" id="menu" aria-label="Principal">
+                <ul>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#averias">Averías</a></li>
+                    <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+                    <li><a href="#preguntas">Preguntas</a></li>
+                </ul>
+                <a class="boton boton-sol boton-peque" href="#contacto">Pide presupuesto</a>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <section>
-            <h2>Nuestros servicios</h2>
+    <main id="contenido">
 
-            <article>
-                <h3>Persianas</h3>
-                <p>Instalamos persianas nuevas y reparamos las que se atascan, no suben o tienen la cinta rota.</p>
-            </article>
+        <!-- ========== PORTADA: la persiana que se puede subir ========== -->
+        <section class="portada" id="inicio" aria-labelledby="portada-titulo">
+            <div class="haz-luz" aria-hidden="true"></div>
 
-            <article>
-                <h3>Toldos</h3>
-                <p>Montamos toldos en terrazas, balcones y ventanas, y arreglamos los que ya tienes.</p>
-            </article>
+            <div class="contenedor portada-fila">
+                <div class="portada-texto">
+                    <p class="etiqueta">Instalación y reparación · Presupuesto sin compromiso</p>
+                    <h1 class="portada-titulo" id="portada-titulo">Tú decides cuánta <span class="resalte">luz</span> entra en casa</h1>
+                    <p class="portada-sub">Instalamos y reparamos persianas, toldos y mosquiteras. Mándanos un WhatsApp con una foto, vamos a verlo y te damos un precio claro.</p>
 
-            <article>
-                <h3>Mosquiteras</h3>
-                <p>Hacemos mosquiteras a medida para ventanas y puertas, y cambiamos la tela cuando se rompe.</p>
-            </article>
+                    <div class="portada-acciones">
+                        <a class="boton boton-wa boton-grande" href="https://wa.me/34600000000?text=Hola%20Paco%2C%20quer%C3%ADa%20pedir%20presupuesto." target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+                            Escríbenos por WhatsApp
+                        </a>
+                        <a class="boton boton-borde boton-grande" href="tel:+34600000000">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+                            Llamar al 600 000 000
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ventana-zona">
+                    <!-- Dibujo de la ventana: se mueve con el ratón o con la barra de abajo -->
+                    <div class="ventana" id="ventana" aria-hidden="true">
+                        <div class="exterior">
+                            <span class="sol"></span>
+                            <span class="nube nube-1"></span>
+                            <span class="nube nube-2"></span>
+                            <svg class="tejados" viewBox="0 0 300 130" preserveAspectRatio="xMidYMax slice" focusable="false">
+                                <rect y="40" width="300" height="40" fill="#4ea7cf"/>
+                                <rect y="40" width="300" height="3" fill="#8fd0ea"/>
+                                <rect x="0" y="70" width="70" height="60" fill="#f4ecdf"/>
+                                <path d="M-5 70 35 50l40 20Z" fill="#d8784c"/>
+                                <rect x="14" y="84" width="10" height="14" rx="5" fill="#33465a"/>
+                                <rect x="44" y="84" width="10" height="14" rx="5" fill="#33465a"/>
+                                <rect x="62" y="84" width="62" height="46" fill="#e9dcc8"/>
+                                <rect x="58" y="80" width="70" height="6" fill="#d6c6ae"/>
+                                <rect x="78" y="96" width="12" height="16" fill="#33465a"/>
+                                <rect x="128" y="52" width="26" height="78" fill="#f1e6d4"/>
+                                <path d="M124 52 141 34l17 18Z" fill="#c96a40"/>
+                                <rect x="136" y="62" width="10" height="14" rx="5" fill="#33465a"/>
+                                <rect x="150" y="78" width="80" height="52" fill="#f6efe4"/>
+                                <path d="M146 78 190 60l44 18Z" fill="#e08a5a"/>
+                                <rect x="166" y="92" width="12" height="16" fill="#33465a"/>
+                                <rect x="200" y="92" width="12" height="16" fill="#33465a"/>
+                                <ellipse cx="238" cy="86" rx="7" ry="24" fill="#3f6b4a"/>
+                                <rect x="226" y="96" width="78" height="34" fill="#eadfcd"/>
+                                <rect x="222" y="92" width="86" height="6" fill="#d4c3a9"/>
+                                <rect x="256" y="106" width="12" height="14" fill="#33465a"/>
+                            </svg>
+                        </div>
+                        <div class="persiana">
+                            <span class="tirador"></span>
+                        </div>
+                        <div class="cajon"></div>
+                        <p class="pista" id="pista">Prueba a subirla ↕</p>
+                    </div>
+
+                    <div class="ventana-control">
+                        <div class="ventana-control-fila">
+                            <label for="controlPersiana">Persiana abierta</label>
+                            <output id="porcentaje" for="controlPersiana">45 %</output>
+                        </div>
+                        <input type="range" id="controlPersiana" min="0" max="100" value="45">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faldón de toldo que separa la portada del resto -->
+        <div class="faldon" aria-hidden="true"></div>
+
+        <!-- ========== SERVICIOS ========== -->
+        <section class="servicios" id="servicios" aria-labelledby="servicios-titulo">
+            <div class="contenedor">
+                <header class="seccion-cabecera aparecer">
+                    <h2 class="seccion-titulo" id="servicios-titulo">Lo que hacemos</h2>
+                    <p class="seccion-intro">Instalamos nuevo y arreglamos lo que ya tienes. Elige un servicio y pruébalo.</p>
+                </header>
+
+                <div class="servicios-cuerpo aparecer">
+                    <div class="pestanas" role="tablist" aria-label="Servicios" hidden>
+                        <button class="pestana" type="button" role="tab" id="tab-persianas" aria-controls="panel-persianas" aria-selected="true">Persianas</button>
+                        <button class="pestana" type="button" role="tab" id="tab-toldos" aria-controls="panel-toldos" aria-selected="false" tabindex="-1">Toldos</button>
+                        <button class="pestana" type="button" role="tab" id="tab-mosquiteras" aria-controls="panel-mosquiteras" aria-selected="false" tabindex="-1">Mosquiteras</button>
+                    </div>
+
+                    <!-- Persianas -->
+                    <div class="panel" id="panel-persianas" role="tabpanel" aria-labelledby="tab-persianas">
+                        <article class="panel-texto">
+                            <h3>Persianas</h3>
+                            <p>Instalamos persianas nuevas y reparamos las que se atascan, no suben o tienen la cinta rota.</p>
+                            <ul class="lista-check">
+                                <li>Persianas de aluminio y de PVC, a medida</li>
+                                <li>Cambio de cinta, lamas, guías y recogedor</li>
+                                <li>Motor para subirla y bajarla con un botón</li>
+                            </ul>
+                            <a class="enlace-flecha" href="#contacto" data-producto="persiana">Pedir presupuesto de persiana →</a>
+                        </article>
+
+                        <div class="demo demo-persiana">
+                            <div class="mini-ventana" aria-hidden="true">
+                                <span class="mini-sol"></span>
+                                <span class="mini-persiana"></span>
+                            </div>
+                            <div class="mando" role="group" aria-label="Mando de la persiana con motor">
+                                <span class="mando-led" aria-hidden="true"></span>
+                                <button class="mando-boton" type="button" data-accion="subir" aria-label="Subir la persiana">▲</button>
+                                <button class="mando-boton" type="button" data-accion="bajar" aria-label="Bajar la persiana">▼</button>
+                            </div>
+                            <p class="demo-nota">Prueba el mando: así funciona una persiana con motor.</p>
+                        </div>
+                    </div>
+
+                    <!-- Toldos -->
+                    <div class="panel" id="panel-toldos" role="tabpanel" aria-labelledby="tab-toldos">
+                        <article class="panel-texto">
+                            <h3>Toldos</h3>
+                            <p>Montamos toldos en terrazas, balcones y ventanas, y arreglamos los que ya tienes.</p>
+                            <ul class="lista-check">
+                                <li>Toldos extensibles, de punto recto y verticales</li>
+                                <li>Cambio de lona a medida</li>
+                                <li>Reparación de brazos y manivela</li>
+                            </ul>
+                            <a class="enlace-flecha" href="#contacto" data-producto="toldo">Pedir presupuesto de toldo →</a>
+                        </article>
+
+                        <div class="demo demo-toldo">
+                            <div class="terraza" aria-hidden="true">
+                                <span class="terraza-sol"></span>
+                                <span class="terraza-pared"></span>
+                                <span class="terraza-suelo"></span>
+                                <span class="terraza-sombra"></span>
+                                <span class="terraza-mesa"></span>
+                                <span class="toldo-cofre"></span>
+                                <span class="toldo-lona"></span>
+                            </div>
+                            <button class="boton boton-borde" type="button" data-demo-boton data-on="Recoger el toldo" data-off="Abrir el toldo">Abrir el toldo</button>
+                            <p class="demo-nota">Ábrelo y mira cómo llega la sombra a la mesa.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mosquiteras -->
+                    <div class="panel" id="panel-mosquiteras" role="tabpanel" aria-labelledby="tab-mosquiteras">
+                        <article class="panel-texto">
+                            <h3>Mosquiteras</h3>
+                            <p>Hacemos mosquiteras a medida para ventanas y puertas, y cambiamos la tela cuando se rompe.</p>
+                            <ul class="lista-check">
+                                <li>Enrollables, correderas, plisadas y fijas</li>
+                                <li>Para ventanas, balcones y puertas</li>
+                                <li>Cambio de malla y de guías</li>
+                            </ul>
+                            <a class="enlace-flecha" href="#contacto" data-producto="mosquitera">Pedir presupuesto de mosquitera →</a>
+                        </article>
+
+                        <div class="demo demo-mosquitera">
+                            <div class="mini-ventana" aria-hidden="true">
+                                <span class="mini-sol"></span>
+                                <span class="bicho bicho-1"></span>
+                                <span class="bicho bicho-2"></span>
+                                <span class="bicho bicho-3"></span>
+                                <span class="malla"></span>
+                            </div>
+                            <button class="boton boton-borde" type="button" data-demo-boton data-on="Quitar la mosquitera" data-off="Poner la mosquitera">Poner la mosquitera</button>
+                            <p class="demo-nota">Han entrado <strong id="mosquitosDentro">0</strong> mosquitos · Se han quedado fuera <strong id="mosquitosFuera">0</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== AVERÍAS ========== -->
+        <section class="averias" id="averias" aria-labelledby="averias-titulo">
+            <div class="contenedor averias-fila">
+                <header class="averias-intro aparecer">
+                    <h2 class="seccion-titulo" id="averias-titulo">¿Se te ha roto algo?</h2>
+                    <p class="seccion-intro">Elige lo que le pasa y te contamos qué suele ser. Después nos lo mandas por WhatsApp con una foto.</p>
+                </header>
+
+                <fieldset class="averias-opciones aparecer">
+                    <legend class="solo-lectores">¿Qué le pasa?</legend>
+                    <input class="chip-input" type="radio" name="averia" id="av-atascada" value="atascada">
+                    <label class="chip" for="av-atascada">La persiana no sube</label>
+                    <input class="chip-input" type="radio" name="averia" id="av-cinta" value="cinta">
+                    <label class="chip" for="av-cinta">Se ha roto la cinta</label>
+                    <input class="chip-input" type="radio" name="averia" id="av-motor" value="motor">
+                    <label class="chip" for="av-motor">El motor no responde</label>
+                    <input class="chip-input" type="radio" name="averia" id="av-lamas" value="lamas">
+                    <label class="chip" for="av-lamas">Lamas rotas o sueltas</label>
+                    <input class="chip-input" type="radio" name="averia" id="av-toldo" value="toldo">
+                    <label class="chip" for="av-toldo">El toldo no se recoge</label>
+                    <input class="chip-input" type="radio" name="averia" id="av-mosquitera" value="mosquitera">
+                    <label class="chip" for="av-mosquitera">Mosquitera rota</label>
+                </fieldset>
+
+                <div class="averia-resultado aparecer" id="averiaResultado" aria-live="polite">
+                    <p class="averia-vacio">Elige una opción para ver qué suele ser y cómo lo arreglamos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CÓMO TRABAJAMOS ========== -->
+        <section class="proceso" id="como-trabajamos" aria-labelledby="proceso-titulo">
+            <div class="contenedor">
+                <header class="seccion-cabecera aparecer">
+                    <h2 class="seccion-titulo" id="proceso-titulo">Así trabajamos</h2>
+                    <p class="seccion-intro">Sin complicaciones. Cuatro pasos y listo.</p>
+                </header>
+
+                <ol class="pasos">
+                    <li class="paso aparecer">
+                        <span class="paso-num" aria-hidden="true">1</span>
+                        <h3>Nos escribes</h3>
+                        <p>Por WhatsApp o por teléfono. Si puedes, mándanos una foto.</p>
+                    </li>
+                    <li class="paso aparecer">
+                        <span class="paso-num" aria-hidden="true">2</span>
+                        <h3>Vamos a verlo</h3>
+                        <p>Medimos o miramos la avería en tu casa, sin compromiso.</p>
+                    </li>
+                    <li class="paso aparecer">
+                        <span class="paso-num" aria-hidden="true">3</span>
+                        <h3>Te damos un precio</h3>
+                        <p>Un presupuesto claro, sin sorpresas al final.</p>
+                    </li>
+                    <li class="paso aparecer">
+                        <span class="paso-num" aria-hidden="true">4</span>
+                        <h3>Lo dejamos listo</h3>
+                        <p>Instalamos o reparamos y lo dejamos todo limpio.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ========== RECOMENDACIONES ========== -->
+        <section class="recomienda" id="recomienda" aria-labelledby="recomienda-titulo">
+            <div class="contenedor recomienda-fila aparecer">
+                <div>
+                    <h2 class="seccion-titulo" id="recomienda-titulo">Muchos clientes nos llegan recomendados</h2>
+                    <p>Si te hemos ayudado, pásale nuestro contacto a un vecino, a un familiar o a un amigo. Para un negocio pequeño, es la mejor ayuda.</p>
+                </div>
+                <div class="recomienda-acciones">
+                    <button class="boton boton-oscuro boton-grande" type="button" id="botonCompartir">Recomiéndanos</button>
+                    <p class="recomienda-estado" id="estadoCompartir" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PREGUNTAS FRECUENTES ========== -->
+        <section class="preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+            <div class="contenedor preguntas-fila">
+                <h2 class="seccion-titulo aparecer" id="preguntas-titulo">Preguntas frecuentes</h2>
+
+                <div class="preguntas-lista aparecer">
+                    <details class="pregunta">
+                        <summary>¿El presupuesto cuesta algo?</summary>
+                        <p>No. Vamos a verlo y te damos el presupuesto gratis y sin compromiso.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Arregláis persianas que no instalasteis vosotros?</summary>
+                        <p>Sí. Reparamos persianas, toldos y mosquiteras aunque no los hayamos montado nosotros.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Podéis poner motor a mi persiana de siempre?</summary>
+                        <p>En muchos casos, sí: se pone un motor dentro del eje y ya no hace falta la cinta. Lo miramos en la visita.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Cuánto tarda una reparación?</summary>
+                        <p>Depende de la avería. Las más habituales, como cambiar la cinta o unas lamas, suelen quedar arregladas en la misma visita.</p>
+                    </details>
+                    <details class="pregunta">
+                        <summary>¿Cómo os mando las medidas?</summary>
+                        <p>Por WhatsApp: con una foto y el ancho y el alto aproximados ya te podemos dar una primera idea.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACTO ========== -->
+        <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+            <div class="contenedor contacto-fila">
+                <div class="contacto-intro aparecer">
+                    <h2 class="seccion-titulo" id="contacto-titulo">Pide presupuesto</h2>
+                    <p>Lo más rápido es un WhatsApp con una foto. Si lo prefieres, llámanos y te atendemos.</p>
+                    <div class="contacto-directo">
+                        <a class="boton boton-wa boton-grande" href="https://wa.me/34600000000?text=Hola%20Paco%2C%20quer%C3%ADa%20pedir%20presupuesto." target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+                            WhatsApp
+                        </a>
+                        <a class="boton boton-tinta boton-grande" href="tel:+34600000000">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+                            600 000 000
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contacto-caja aparecer">
+                    <form class="formulario" id="formulario" novalidate>
+                        <h3 class="formulario-titulo">O prepara tu mensaje aquí</h3>
+
+                        <fieldset class="campo" data-campo="tipo">
+                            <legend>¿Qué necesitas?</legend>
+                            <div class="opciones">
+                                <input type="radio" name="tipo" id="tipo-instalar" value="instalar" required>
+                                <label for="tipo-instalar">Instalar algo nuevo</label>
+                                <input type="radio" name="tipo" id="tipo-reparar" value="reparar">
+                                <label for="tipo-reparar">Reparar una avería</label>
+                            </div>
+                            <p class="campo-error"></p>
+                        </fieldset>
+
+                        <fieldset class="campo" data-campo="producto">
+                            <legend>¿De qué?</legend>
+                            <div class="opciones">
+                                <input type="radio" name="producto" id="prod-persiana" value="persiana" required>
+                                <label for="prod-persiana">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16M5 8h14M5 12h14M5 16h14M10 16v4h4v-4"/></svg>
+                                    Persiana
+                                </label>
+                                <input type="radio" name="producto" id="prod-toldo" value="toldo">
+                                <label for="prod-toldo">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18M4 5 3 11h18l-1-6M3 11c1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0 1.5 2 3 2 4.5 0"/></svg>
+                                    Toldo
+                                </label>
+                                <input type="radio" name="producto" id="prod-mosquitera" value="mosquitera">
+                                <label for="prod-mosquitera">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4ZM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg>
+                                    Mosquitera
+                                </label>
+                            </div>
+                            <p class="campo-error"></p>
+                        </fieldset>
+
+                        <div class="campo" data-campo="nombre">
+                            <label for="nombre">Tu nombre</label>
+                            <input type="text" id="nombre" name="nombre" autocomplete="name" required minlength="2" aria-describedby="error-nombre">
+                            <p class="campo-error" id="error-nombre"></p>
+                        </div>
+
+                        <div class="campo">
+                            <label for="medidas">Medidas aproximadas <span class="opcional">(opcional)</span></label>
+                            <input type="text" id="medidas" name="medidas" placeholder="Ej.: 120 × 150 cm">
+                        </div>
+
+                        <div class="campo">
+                            <label for="mensaje">Cuéntanos un poco más <span class="opcional">(opcional)</span></label>
+                            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Ej.: la persiana del salón no baja del todo"></textarea>
+                        </div>
+
+                        <button class="boton boton-wa boton-grande boton-ancho" type="submit">Preparar mensaje de WhatsApp</button>
+                        <p class="formulario-nota">Se abrirá WhatsApp con tu mensaje listo para enviar. Esta web no guarda tus datos.</p>
+                    </form>
+
+                    <div class="formulario-ok" id="formularioOk" tabindex="-1" hidden>
+                        <h3>¡Mensaje preparado!</h3>
+                        <p>Te hemos abierto WhatsApp con el texto listo. Solo falta que pulses enviar y, si puedes, que añadas una foto.</p>
+                        <button class="boton boton-borde" type="button" id="otroMensaje">Preparar otro mensaje</button>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="contenedor pie-fila">
+            <div class="pie-marca">
+                <a class="logo" href="#inicio">
+                    <svg class="logo-icono" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                        <rect class="logo-fondo" x="2" y="2" width="36" height="36" rx="9"/>
+                        <circle class="logo-sol" cx="27" cy="26" r="6"/>
+                        <path class="logo-lamas" d="M9 11h22M9 16h22M9 21h12"/>
+                    </svg>
+                    <span class="logo-texto">
+                        <span class="logo-nombre">Paco</span>
+                        <span class="logo-lema">Persianas y mamparas</span>
+                    </span>
+                </a>
+                <p class="pie-texto">Instalación y reparación de persianas, toldos y mosquiteras.</p>
+            </div>
+
+            <nav aria-label="Pie de página">
+                <ul>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#averias">Averías</a></li>
+                    <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+                    <li><a href="#preguntas">Preguntas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <p class="pie-legal">© <span id="anio">2026</span> Persianas y mamparas Paco</p>
+        </div>
+    </footer>
+
+    <!-- Botón de WhatsApp que se queda fijo abajo a la derecha -->
+    <a class="wa-flotante" id="waFlotante" href="https://wa.me/34600000000?text=Hola%20Paco%2C%20quer%C3%ADa%20pedir%20presupuesto." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+    </a>
 </body>
 </html>
