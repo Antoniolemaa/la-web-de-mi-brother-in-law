@@ -523,6 +523,28 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 
 .producto .boton { padding: 0.6rem 1.1rem; white-space: nowrap; }
 
+/* Enlace para volver arriba en el catálogo (issue #32).
+   Sticky y no fixed: solo flota mientras recorres el catálogo y,
+   al llegar al final, se queda en su sitio sin tapar el pie.
+   Va en un carril reservado a la derecha del catálogo (el padding),
+   así nunca queda encima de textos, botones ni filtros. */
+#catalogo { padding-right: 3.5rem; }
+
+.volver-arriba {
+  position: sticky;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 2rem -3rem 1rem auto;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(29, 42, 54, 0.25);
+}
+
 /* ---------- Blog (issue #13) ---------- */
 .indice-blog { list-style: none; margin-bottom: 3rem; border-top: 2px solid var(--tinta); }
 
