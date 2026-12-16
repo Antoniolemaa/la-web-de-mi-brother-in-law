@@ -610,6 +610,38 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 .info-presupuesto p {
   margin-bottom: 1rem;
 }
+/* ---------- Horario de atención (issue #22) ---------- */
+.horario {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanco);
+  border: 2px solid var(--tinta);
+}
+
+.horario caption {
+  padding-bottom: 0.75rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.horario th,
+.horario td {
+  padding: 0.75rem 0.5rem;
+  border: 1px solid #cfd5d0;
+  text-align: left;
+}
+
+.horario thead th {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+.horario tbody th {
+  background: var(--cal);
+  color: var(--toldo-oscuro);
+}
+
+.horario + .ayuda { margin-top: 1rem; }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 820px) {
