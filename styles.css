@@ -560,6 +560,20 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 
 .articulo .boton { margin-top: 0.5rem; }
 
+/* -Aviso importante del blog (issue #33) --- */
+.aviso {
+  margin-bottom: 1rem;
+  padding: 1.5rem;
+  background: var(--blanco);
+  border: 2px solid var(--tinta);
+  border-left: 10px solid var(--sol);
+  border-radius: var(--radio);
+}
+
+.aviso h3 { margin-top: 0; }
+
+.aviso p:last-child { margin-bottom: 0; }
+
 /* ---------- Pie ---------- */
 .pie {
   margin-top: 3rem;
