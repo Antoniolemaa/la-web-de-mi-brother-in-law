@@ -560,6 +560,21 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 
 .articulo .boton { margin-top: 0.5rem; }
 
+/* Enlace para volver al índice al final de cada artículo (issue #27) */
+.indice-blog { scroll-margin-top: 1rem; }
+
+.volver-indice {
+  display: block;
+  width: fit-content;
+  margin-top: 1.5rem;
+  color: var(--toldo);
+  font-weight: 700;
+}
+
+.volver-indice::before { content: "↑ "; }
+
+.volver-indice:hover { color: var(--toldo-oscuro); }
+
 /* -Aviso importante del blog (issue #33) --- */
 .aviso {
   margin-bottom: 1rem;
