@@ -352,7 +352,7 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 /* ---------- Pasos (sí es una secuencia, por eso van numerados) ---------- */
 .pasos {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
   gap: 2rem;
   list-style: none;
   counter-reset: paso;
@@ -588,8 +588,6 @@ h3 { font-size: 1.25rem; font-weight: 700; }
   .servicio { grid-template-columns: 1fr; gap: 1rem; }
 
   .servicio > .muestra { width: 96px; height: 64px; }
-
-  .pasos { grid-template-columns: 1fr; }
 
   .producto { grid-template-columns: 1fr; gap: 0.6rem; }
 
